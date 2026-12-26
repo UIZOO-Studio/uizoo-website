@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="UIZOO — Game UI, Art, Education and Creative Exploration.">
+<title>UIZOO — Where Art Meets Play.</title>
+<style>
+:root {
+  --orange: #ff9500;
+  --gold: #ffd32a;
+  --black: #101010;
+  --white: #f4f4f0;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+::selection {
+  background: var(--orange);
+  color: black;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 5%;
+  background: #101010dd;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #ffffff18;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+.brand img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+nav { display: flex; gap: 24px; }
+nav a {
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: color .2s;
+}
+nav a:hover { color: var(--orange); }
+.lang {
+  background: transparent;
+  border: 1px solid #ffffff40;
+  color: white;
+  padding: 9px 16px;
+}
+.hero {
+  min-height: 100svh;
+  padding: 130px 6% 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(#ffffff09 1px, transparent 1px),
+    linear-gradient(90deg,#ffffff09 1px,transparent 1px);
+  background-size: 60px 60px;
+}
+.glow {
+  position: absolute;
+  z-index: -1;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  background: radial-gradient(circle,#ff95002b,transparent 65%);
+  transform: translate(-50%,-50%);
+  left: 70%;
+  top: 45%;
+  pointer-events: none;
+}
+.eyebrow {
+  color: var(--orange);
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-size: clamp(85px,22vw,340px);
+  line-height: .85;
+  letter-spacing: -.085em;
+  margin: 35px 0;
+  font-weight: 900;
+  color: var(--orange);
+  animation: enter 1s ease both;
+}
+.hero h2 {
+  font-size: clamp(28px,5vw,76px);
+  line-height: 1;
+  letter-spacing: -.045em;
+  margin: 0 0 24px;
+}
+.hero p {
+  color: #aaa;
+  max-width: 540px;
+  line-height: 1.8;
+}
+.hero-logo {
+  position: absolute;
+  right: 7%;
+  top: 22%;
+  width: min(28vw,380px);
+  opacity: .8;
+  z-index: -1;
+  animation: float 6s ease-in-out infinite;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: fit-content;
+  gap: 50px;
+  background: var(--orange);
+  color: black;
+  padding: 17px 24px;
+  font-weight: bold;
+  margin-top: 25px;
+  transition: .25s;
+}
+.cta:hover {
+  background: var(--gold);
+  transform: translateY(-4px);
+}
+.ticker {
+  overflow: hidden;
+  background: var(--orange);
+  color: black;
+  padding: 16px 0;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+.ticker div {
+  width: max-content;
+  animation: marquee 24s linear infinite;
+}
+.section {
+  padding: 100px 6%;
+}
+.section h2 {
+  font-size: clamp(36px,7vw,100px);
+  margin: 20px 0 45px;
+  letter-spacing: -.06em;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 16px;
+}
+.panel {
+  min-height: 340px;
+  padding: 32px;
+  border: 1px solid #333;
+  background: #171717;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: .35s;
+  position: relative;
+  overflow: hidden;
+}
+.panel:hover {
+  background: var(--orange);
+  color: black;
+  transform: translateY(-5px);
+}
+.panel .number {
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+.panel h3 {
+  font-size: clamp(35px,6vw,85px);
+  margin: 35px 0 12px;
+  letter-spacing: -.06em;
+}
+.panel p {
+  line-height: 1.7;
+  max-width: 360px;
+  opacity: .75;
+}
+.arrow {
+  font-size: 45px;
+  align-self: flex-end;
+}
+.about {
+  background: var(--white);
+  color: var(--black);
+}
+.about p {
+  font-size: clamp(18px,2.5vw,32px);
+  max-width: 850px;
+  line-height: 1.6;
+}
+footer {
+  padding: 60px 6% 30px;
+  border-top: 1px solid #333;
+}
+footer strong {
+  font-size: clamp(60px,16vw,220px);
+  color: var(--orange);
+  letter-spacing: -.08em;
+}
+footer p { color: #aaa; font-size: 13px; }
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s, transform .8s;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  50% { transform: translateY(-15px); }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@media(max-width:700px) {
+  header { padding: 16px 5%; }
+  nav { display: none; }
+  .hero-logo { width: 45vw; top: 18%; opacity: .3; }
+  .cards { grid-template-columns: 1fr; }
+  .section { padding: 65px 5%; }
+  .panel { min-height: 260px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#">
+    <img src="logo.webp" alt="UIZOO"
+      onerror="this.style.display='none'">
+    UIZOO
+  </a>
+  <nav>
+    <a href="#studio">STUDIO</a>
+    <a href="#academy">ACADEMY</a>
+    <a href="#lab">LAB</a>
+    <a href="#archive">ARCHIVE</a>
+    <a href="#about">ABOUT</a>
+  </nav>
+  <button class="lang" id="language">中文</button>
+</header>
+
+<main>
+<section class="hero">
+  <div class="glow"></div>
+  <img class="hero-logo" src="logo.webp"
+    alt="" onerror="this.style.display='none'">
+  <span class="eyebrow"
+    data-en="Independent Creative Platform"
+    data-zh="独立创意设计平台">
+    Independent Creative Platform
+  </span>
+  <h1>UIZOO.</h1>
+  <h2 data-en="WHERE ART MEETS PLAY."
+      data-zh="让艺术与游戏相遇。">
+    WHERE ART MEETS PLAY.
+  </h2>
+  <p data-en="Exploring the intersection of game interfaces, visual art, education and interactive experiences."
+     data-zh="探索游戏界面、视觉艺术、设计教育与交互体验的无限可能。">
+    Exploring the intersection of game interfaces,
+    visual art, education and interactive experiences.
+  </p>
+  <a class="cta" href="#explore">
+    <span data-en="EXPLORE UIZOO" data-zh="探索小金狮">
+      EXPLORE UIZOO
+    </span>
+    ↘
+  </a>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div>
+    GAME UI ✳ ART ✳ DESIGN ✳ EDUCATION ✳ INTERACTION ✳
+    GAME UI ✳ ART ✳ DESIGN ✳ EDUCATION ✳ INTERACTION ✳
+    GAME UI ✳ ART ✳ DESIGN ✳ EDUCATION ✳ INTERACTION ✳
+    GAME UI ✳ ART ✳ DESIGN ✳ EDUCATION ✳ INTERACTION ✳
+  </div>
+</div>
+
+<section class="section" id="explore">
+  <span class="eyebrow">01 / EXPLORE</span>
+  <h2 class="reveal" data-en="A WORLD OF CREATION."
+      data-zh="一个创造的世界。">
+    A WORLD OF CREATION.
+  </h2>
+  <div class="cards">
+
+    <article class="panel reveal" id="studio">
+      <span class="number">01 / DESIGN</span>
+      <div>
+        <h3>STUDIO.</h3>
+        <p data-en="Game UI design, visual development and creative projects."
+           data-zh="游戏界面设计、视觉开发与原创设计项目。">
+          Game UI design, visual development and creative projects.
+        </p>
+      </div>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </article>
+
+    <article class="panel reveal" id="academy">
+      <span class="number">02 / EDUCATION</span>
+      <div>
+        <h3>ACADEMY.</h3>
+        <p data-en="Explore the craft and creative thinking behind game interface design."
+           data-zh="探索游戏界面设计背后的专业技法与创意思维。">
+          Explore the craft and creative thinking behind game interface design.
+        </p>
+      </div>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </article>
+
+    <article class="panel reveal" id="lab">
+      <span class="number">03 / EXPERIMENT</span>
+      <div>
+        <h3>LAB.</h3>
+        <p data-en="A space for experimental interfaces, motion and interactive art."
+           data-zh="探索实验性界面、动态设计与交互艺术的创意空间。">
+          A space for experimental interfaces, motion and interactive art.
+        </p>
+      </div>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </article>
+
+    <article class="panel reveal" id="archive">
+      <span class="number">04 / KNOWLEDGE</span>
+      <div>
+        <h3>ARCHIVE.</h3>
+        <p data-en="A growing collection of original ideas, design research and creative knowledge."
+           data-zh="持续积累原创理念、设计研究与专业知识。">
+          A growing collection of original ideas, design research and creative knowledge.
+        </p>
+      </div>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </article>
+
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <span class="eyebrow">02 / ABOUT</span>
+  <h2 class="reveal" data-en="BEYOND THE INTERFACE."
+      data-zh="不止于界面。">
+    BEYOND THE INTERFACE.
+  </h2>
+  <p class="reveal"
+     data-en="UIZOO is a creative platform dedicated to exploring game interface design, visual expression and design education."
+     data-zh="小金狮 UIZOO 是一个致力于游戏界面设计、视觉表达与设计教育的创意平台。">
+    UIZOO is a creative platform dedicated to exploring
+    game interface design, visual expression and design education.
+  </p>
+</section>
+</main>
+
+<footer>
+  <strong>UIZOO.</strong>
+  <p>WHERE ART MEETS PLAY.</p>
+  <p>© <span id="year"></span> UIZOO.</p>
+  <p>WEBSITE V0.1</p>
+</footer>
+
+<script>
+const language = document.getElementById('language');
+let current = 'en';
+
+language.addEventListener('click', () => {
+  current = current === 'en' ? 'zh' : 'en';
+  document.documentElement.lang =
+    current === 'zh' ? 'zh-CN' : 'en';
+
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = el.dataset[current];
+  });
+
+  language.textContent = current === 'en' ? '中文' : 'EN';
+});
+
+const hero = document.querySelector('.hero');
+const glow = document.querySelector('.glow');
+
+hero.addEventListener('pointermove', e => {
+  const rect = hero.getBoundingClientRect();
+  glow.style.left = (e.clientX - rect.left) + 'px';
+  glow.style.top = (e.clientY - rect.top) + 'px';
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+</script>
+</body>
+</html>
